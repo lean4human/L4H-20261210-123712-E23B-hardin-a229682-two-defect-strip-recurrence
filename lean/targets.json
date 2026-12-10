@@ -24,6 +24,30 @@
           "value": "若递推成立，只需给出初值，就能依次求得所有更长的五列条带中恰有两条同色边的规范染色数。"
         }
       },
+      "review": {
+        "boundary_cases": "At one row the defect count is zero. At N=14 the lag-twelve term reaches a(2), and no recurrence term uses zero or negative lengths. All edges are in bounds and the canonical condition permits unused colours.",
+        "correspondence": {
+          "conclusion": "For every index N ≥ 14 the literal count at N equals the eleven signed lagged terms over ℤ. The lag-six coefficient is zero and so no such term is displayed.",
+          "correspondence": "The domain translation N = t+14 carries each term a(N−k) to the count at t+(14−k). The bond and canonical filters implement the two restrictions on the source arrays.",
+          "definitions": "The local count is the cardinality of all Fin n × Fin 5 → Fin 3 functions satisfying the explicit bond budget and the row-major first-occurrence rule.",
+          "hypotheses": "The width is five, the palette is 0, 1, 2, the permitted bonds join successive rows at adjacent columns, and exactly two are monochromatic. Smaller colours precede every occurrence in global row-major order.",
+          "reviewer": "site-review-UkiGlKMK53HCv2tUpSVlkBLuqK4x1TRRD1L7gFGhn1w",
+          "scope": "The review covers only FORMULA entry one and the definitions that it uses. Barker’s empirical generating function is a separately located candidate. The freeze does not ask for recurrence minimality or a generalization in strip width or budget.",
+          "source_statement": "OEIS A229682 NAME, OFFSET and FORMULA entry one fix the count and label the stated signed recurrence empirical for n > 13. The frozen question asks for its universal validity."
+        },
+        "dependencies": "The target imports Mathlib and defines its count locally. The existing proof lift imports the fixed TrureTuring theorem and rewrites the local count to its upstream counterpart.",
+        "domains": "The OEIS sequence starts at positive row lengths and the recurrence ranges over all integers N ≥ 14. The target enumerates finite arrays over Fin 3 and states the equality in ℤ for every natural offset t.",
+        "evidence": {
+          "audit_sha256": "13d93013badb27ade452499dd704c21a0fbdbd731c21d82655de40a0d12469a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2eb611338a00fe5829a2d83c28e19fc2d331bfcb641386faba9a210ee7a33a4b"
+        },
+        "nonvacuity": "The first allowed instance is N=14 with eleven defined right-hand-side counts. OEIS lists a(2)=2688 and exhibits canonical two-defect arrays for n=3.",
+        "preparer": "site-publication-c5c11509a8ff69ab57c4073ef50c191da30de085",
+        "reviewer": "site-review-UkiGlKMK53HCv2tUpSVlkBLuqK4x1TRRD1L7gFGhn1w",
+        "source_sha256": "2f9381c5d245ac1b3a5d1cae0049243fcfeb92a4d56cffcc8405123820b75744",
+        "target_digest": "4610afbaa0820d1895acc805d699e8267090b76f63ac76322824a3596cbb4856"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "c5c11509a8ff69ab57c4073ef50c191da30de085",
         "sha256": "2f9381c5d245ac1b3a5d1cae0049243fcfeb92a4d56cffcc8405123820b75744"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4610afbaa0820d1895acc805d699e8267090b76f63ac76322824a3596cbb4856"
     }
   }
