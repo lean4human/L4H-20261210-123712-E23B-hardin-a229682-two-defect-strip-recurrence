@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS starts at row length one. A single row has no contributing bonds and gives count zero. Lean also defines a count at zero rows, which never occurs as an argument in the recurrence.",
+      "clause": "literal_strip_and_exact_budget",
+      "conclusion": "The filtered cardinality is the literal canonical array count a(n) used on both sides of the recurrence. It counts arrays after applying the stated colour order to the whole array.",
+      "definitions": "Fin n × Fin 5 indexes the n rows and five columns, and Fin 3 is the alphabet 0, 1, 2. Finset.card counts each retained function once.",
+      "dependencies": "The finite function space, List.ofFn and Finset filters come from Mathlib. The frozen target supplies the local defect count and canonical predicate used by the filters.",
+      "hypotheses": "Membership requires the defect count to equal two and the array to meet the row-major canonical predicate. The defect condition is an equality, so budgets zero and one are excluded.",
+      "nonvacuity": "The finite colour alphabet is populated, and OEIS gives a(2) = 2688. The listed nonzero value confirms that the exact-two filter describes a nonempty class at a length used by the target.",
+      "quantifiers": "The prose defines one count at each positive integer row length, with no restriction on the array beyond the two filters. Lean enumerates all functions of the given finite type at each length.",
+      "scope_and_credit": "OEIS A229682 NAME and OFFSET supply the object associated with R. H. Hardin. The count concerns five columns, three available colours and defect budget two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A row with no successor contributes zero, and columns zero and four enter only via their in-range neighbours. The closed finite list of column pairs precludes wraparound.",
+      "clause": "diagonal_bonds",
+      "conclusion": "Filtering the eight column pairs by r e.1 = s e.2 counts one per monochromatic inter-row diagonal. The recursion sums these counts across the strip.",
+      "definitions": "Between the rows i and i+1 the unordered endpoints have column pairs (j,j+1) and (j+1,j). The eight elements of hardinA229682Bonds encode these pairs with the upper row first.",
+      "dependencies": "The local recursion uses Finset.filter and Finset.card on adjacent rows from List.ofFn. It introduces no assumptions about graph symmetries or additional bonds.",
+      "hypotheses": "Rows and columns are zero-based, and the range restrictions keep both endpoints inside the strip. Each bond contributes exactly when the endpoint colours are equal.",
+      "nonvacuity": "For two rows the four adjacent column pairs produce eight distinct bonds, starting with the two choices on columns zero and one. The two orientations are both present.",
+      "quantifiers": "The geometric rules range over i from zero through n−2 and j from zero through three. The list recursion advances through every pair of successive rows once.",
+      "scope_and_credit": "The coordinate description makes the diagonal and antidiagonal connectivity of the A229682 sequence name explicit. It applies to this finite width-five geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earliest cell of a nonempty array must be zero. A colour outside the observed initial segment may be unused, so the definition imposes no surjectivity requirement.",
+      "clause": "row_major_canonical",
+      "conclusion": "The first occurrences appear as an initial segment of 0, 1, 2. Conversely, this first-occurrence order provides an earlier witness whenever a smaller colour is requested by the Lean predicate.",
+      "definitions": "The order lifted from finProdFinEquiv on Fin n × Fin 5 has rank 5i+j for row i and column j. Thus it reads columns left to right within each row and rows top to bottom.",
+      "dependencies": "The only order used in the actual finite count is the Mathlib order lifted along finProdFinEquiv. The local canonical predicate imposes the colour condition on that order.",
+      "hypotheses": "Each new colour is allowed only after every smaller colour has already occurred. The same predicate applies at every cell, including repeated occurrences.",
+      "nonvacuity": "The constant-zero array satisfies the canonical predicate by itself, and the first displayed n=3 example in OEIS also satisfies the predicate and the exact-two budget.",
+      "quantifiers": "For each cell i and every colour b smaller than the colour at i, Lean requires some earlier cell j with colour b. The earlier cell may depend on both i and b.",
+      "scope_and_credit": "The canonical ordering specifies the global row-major introduction convention from Hardin’s sequence name. A parity class or a row does not get its own colour ordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the equality is at N=14 and the smallest index on its right side is N−12=2. The formula also has well-defined arguments for all larger natural offsets.",
+      "clause": "universal_signed_recurrence",
+      "conclusion": "The eleven signed coefficient-lag pairs match OEIS FORMULA entry one, including its zero coefficient at lag six. Lean states the displayed equality in the proof direction.",
+      "definitions": "The left side is the literal count at t+14. A source term a(N−k) is the same count at t+(14−k), so each lag can be compared without truncated subtraction.",
+      "dependencies": "The target depends on the local count, natural offsets and integer arithmetic from Mathlib. A later proof may cite the fixed upstream result after identifying the counts.",
+      "hypotheses": "The only recurrence-domain restriction is N ≥ 14. The count already incorporates the width, alphabet, exact defect budget and global canonical order.",
+      "nonvacuity": "The universal has the concrete instance t=0, where the right side uses actual positive-length strip counts. The statement is stronger than agreement with the listed table.",
+      "quantifiers": "The question ranges over every integer N at least fourteen. Lean takes every natural t and uses N = t + 14, a bijective parameterization of precisely that range.",
+      "scope_and_credit": "OEIS FORMULA entry one gives the empirical recurrence and issue #31593 registers its universal validity. The target excludes the separate Barker generating-function identity and any minimality claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero counts cast to zero and the subtraction operation remains ordinary integer subtraction at N=14. There are no denominators or divisibility side conditions.",
+      "clause": "integer_arithmetic",
+      "conclusion": "The equality is precisely the signed linear recurrence over the integers, including the negative coefficients −675, −211410, −8188128, −14959080 and −85030560.",
+      "definitions": "The count has natural-number values. The explicit coercion of the left-hand side to ℤ fixes the equality type and makes the signed operations on the right integer operations.",
+      "dependencies": "Only the standard Mathlib natural-to-integer coercion and integer multiplication, addition and subtraction are needed to express the recurrence.",
+      "hypotheses": "The count’s integrality comes from finite cardinality. Coercing to integers before subtraction preserves negative summands without natural-number truncation.",
+      "nonvacuity": "The index t=0 instantiates this signed integer identity at the first allowed length. The presence of negative terms makes the ambient arithmetic relevant.",
+      "quantifiers": "The signed arithmetic is used at each natural offset in wishpool_target_prop. There is no extra bound or type restriction on a particular signed term.",
+      "scope_and_credit": "The signed coefficients come from OEIS FORMULA entry one. The ambient integer equality spells out its arithmetic and introduces no generating-function or asymptotic assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2eb611338a00fe5829a2d83c28e19fc2d331bfcb641386faba9a210ee7a33a4b",
+  "repository": "lean4human/L4H-20261210-123712-E23B-hardin-a229682-two-defect-strip-recurrence",
+  "reviewer_operation": "site-review-UkiGlKMK53HCv2tUpSVlkBLuqK4x1TRRD1L7gFGhn1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover the literal strip count, the exact two monochromatic bonds, the full adjacency rule, the row-major colour normalization, and the universal signed recurrence over integers. The first OEIS formula has the same eleven terms and the same range as the frozen README and target. The reference to the positive sequence offset supplies the count domain. The separately signed Barker formula is a different assertion and carries no obligation in this frozen target.",
+  "source_digest": "2f9381c5d245ac1b3a5d1cae0049243fcfeb92a4d56cffcc8405123820b75744",
+  "target_id": "proposition"
+}

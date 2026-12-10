@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$ in which exactly two diagonal or antidiagonal bonds are monochromatic.",
+      "id": "literal_strip_and_exact_budget",
+      "lean_fragment": "def hardinA229682Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun f : Fin n × Fin 5 → Fin 3 =>\n    @hardinA229682Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f) :=\n    fun _ => by unfold hardinA229682Canonical; infer_instance\n  (Finset.univ.filter fun f : Fin n × Fin 5 → Fin 3 =>\n    hardinA229682Defects (List.ofFn fun i j => f (i, j)) = 2 ∧\n    (@hardinA229682Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use zero-based row and column indices. For $0\\le i<n-1$ and $0\\le j<4$, the bonds are $\\{(i,j),(i+1,j+1)\\}$ and $\\{(i,j+1),(i+1,j)\\}$. Count each bond once. Only these bonds contribute.",
+      "id": "diagonal_bonds",
+      "lean_fragment": "def hardinA229682Bonds : Finset (Fin 5 × Fin 5) :=\n  {(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3)}\n\n/-- Count monochromatic bonds from the current row through its successors. -/\ndef hardinA229682Tail : (Fin 5 → Fin 3) → List (Fin 5 → Fin 3) → ℕ\n  | _, [] => 0\n  | r, s :: rs =>\n      (hardinA229682Bonds.filter fun e => r e.1 = s e.2).card + hardinA229682Tail s rs\n\ndef hardinA229682Defects : List (Fin 5 → Fin 3) → ℕ\n  | [] => 0\n  | r :: rs => hardinA229682Tail r rs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every occurrence of a colour must be preceded by an occurrence of each smaller colour in the row-major order.",
+      "id": "row_major_canonical",
+      "lean_fragment": "def hardinA229682Canonical {C : Type*} [LT C] {k : ℕ} (f : C → Fin k) : Prop :=\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b\n\n/-- The literal count, using the row-major order induced by finProdFinEquiv. -/\ndef hardinA229682Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun f : Fin n × Fin 5 → Fin 3 =>\n    @hardinA229682Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f) :=\n    fun _ => by unfold hardinA229682Canonical; infer_instance\n  (Finset.univ.filter fun f : Fin n × Fin 5 → Fin 3 =>\n    hardinA229682Defects (List.ofFn fun i j => f (i, j)) = 2 ∧\n    (@hardinA229682Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "OEIS entry A229682 records the following recurrence empirically. Does it hold for every integer $n\\ge 14$?\n\n$$\n\\begin{aligned}\na(n)={}&45a(n-1)-675a(n-2)+2565a(n-3)+25272a(n-4)\\\\\n&-211410a(n-5)+3805380a(n-7)-8188128a(n-8)\\\\\n&-14959080a(n-9)+70858800a(n-10)-85030560a(n-11)\\\\\n&+34012224a(n-12).\n\\end{aligned}\n$$",
+      "id": "universal_signed_recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA229682Count (n + 14) : ℤ) =\n      45 * hardinA229682Count (n + 13) - 675 * hardinA229682Count (n + 12) +\n      2565 * hardinA229682Count (n + 11) + 25272 * hardinA229682Count (n + 10) -\n      211410 * hardinA229682Count (n + 9) + 3805380 * hardinA229682Count (n + 7) -\n      8188128 * hardinA229682Count (n + 6) - 14959080 * hardinA229682Count (n + 5) +\n      70858800 * hardinA229682Count (n + 4) - 85030560 * hardinA229682Count (n + 3) +\n      34012224 * hardinA229682Count (n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is an equality over the integers.",
+      "id": "integer_arithmetic",
+      "lean_fragment": "  ∀ n : ℕ,\n    (hardinA229682Count (n + 14) : ℤ) =\n      45 * hardinA229682Count (n + 13) - 675 * hardinA229682Count (n + 12) +",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c5c11509a8ff69ab57c4073ef50c191da30de085",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the literal count by filtering all arrays for the defect budget and the global row-major colour order. It asks for the signed integral equality at all indices in the source range.",
+      "credit": "R. H. Hardin is credited for OEIS A229682, dated 27 September 2013. TrureTuring registered the universal question in issue #31593 and proved it in HardinA229682Strip.result. Colin Barker signed the separate generating-function entry.",
+      "motivation": "This finite-colouring problem asks whether Hardin’s empirical formula determines the counts of five-column strips with exactly two monochromatic diagonal bonds of either orientation at every index from fourteen onward.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$ in which exactly two diagonal or antidiagonal bonds are monochromatic. Read the cells left to right, row by row from top to bottom, and require the list of colours at their first occurrences to be an initial segment of $0,1,2$.\n\nOEIS entry A229682 records the following recurrence empirically. Does it hold for every integer $n\\ge 14$?\n\n$$\n\\begin{aligned}\na(n)={}&45a(n-1)-675a(n-2)+2565a(n-3)+25272a(n-4)\\\\\n&-211410a(n-5)+3805380a(n-7)-8188128a(n-8)\\\\\n&-14959080a(n-9)+70858800a(n-10)-85030560a(n-11)\\\\\n&+34012224a(n-12).\n\\end{aligned}\n$$",
+      "title": "Hardin’s A229682 recurrence for two-defect three-colour strips"
+    },
+    "zh": {
+      "contribution": "形式化目标直接枚举数组，按缺陷数和全局行优先首次引色顺序筛选，并对原条目指定的所有指标断言整数递推等式。",
+      "credit": "数列 A229682 署名 R. H. Hardin，条目日期为 2013 年 9 月 27 日。TrureTuring 在 issue #31593 登记全称命题并在 HardinA229682Strip.result 中证明。另列的生成函数由 Colin Barker 署名。",
+      "motivation": "这道有限染色题问 Hardin 的经验递推是否对所有从十四开始的条带长度成立，所计对象是恰有两条同色对角或反对角连边的五列条带。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $n\\times 5$ 数组数。数组取值于 $\\{0,1,2\\}$，沿对角线或反对角线方向的相邻格点连边，恰有两条边的两端同色。按从上到下、每行从左到右的顺序读格点，将各颜色按首次出现的先后排序，所得列表必须是 $0,1,2$ 的一个初始段。\n\nOEIS A229682 将下式列为经验递推。它是否对每个整数 $n\\ge 14$ 成立？\n\n$$\n\\begin{aligned}\na(n)={}&45a(n-1)-675a(n-2)+2565a(n-3)+25272a(n-4)\\\\\n&-211410a(n-5)+3805380a(n-7)-8188128a(n-8)\\\\\n&-14959080a(n-9)+70858800a(n-10)-85030560a(n-11)\\\\\n&+34012224a(n-12).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 A229682 猜想：恰有两处缺陷的三色条带递推式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123712-E23B-hardin-a229682-two-defect-strip-recurrence",
+  "review_scope": {
+    "boundary_cases": "At one row the defect count is zero. At N=14 the lag-twelve term reaches a(2), and no recurrence term uses zero or negative lengths. All edges are in bounds and the canonical condition permits unused colours.",
+    "correspondence": {
+      "conclusion": "For every index N ≥ 14 the literal count at N equals the eleven signed lagged terms over ℤ. The lag-six coefficient is zero and so no such term is displayed.",
+      "correspondence": "The domain translation N = t+14 carries each term a(N−k) to the count at t+(14−k). The bond and canonical filters implement the two restrictions on the source arrays.",
+      "definitions": "The local count is the cardinality of all Fin n × Fin 5 → Fin 3 functions satisfying the explicit bond budget and the row-major first-occurrence rule.",
+      "hypotheses": "The width is five, the palette is 0, 1, 2, the permitted bonds join successive rows at adjacent columns, and exactly two are monochromatic. Smaller colours precede every occurrence in global row-major order.",
+      "reviewer": "site-review-UkiGlKMK53HCv2tUpSVlkBLuqK4x1TRRD1L7gFGhn1w",
+      "scope": "The review covers only FORMULA entry one and the definitions that it uses. Barker’s empirical generating function is a separately located candidate. The freeze does not ask for recurrence minimality or a generalization in strip width or budget.",
+      "source_statement": "OEIS A229682 NAME, OFFSET and FORMULA entry one fix the count and label the stated signed recurrence empirical for n > 13. The frozen question asks for its universal validity."
+    },
+    "dependencies": "The target imports Mathlib and defines its count locally. The existing proof lift imports the fixed TrureTuring theorem and rewrites the local count to its upstream counterpart.",
+    "domains": "The OEIS sequence starts at positive row lengths and the recurrence ranges over all integers N ≥ 14. The target enumerates finite arrays over Fin 3 and states the equality in ℤ for every natural offset t.",
+    "nonvacuity": "The first allowed instance is N=14 with eleven defined right-hand-side counts. OEIS lists a(2)=2688 and exhibits canonical two-defect arrays for n=3.",
+    "preparer": "site-publication-c5c11509a8ff69ab57c4073ef50c191da30de085",
+    "reviewer": "site-review-UkiGlKMK53HCv2tUpSVlkBLuqK4x1TRRD1L7gFGhn1w",
+    "source_sha256": "2f9381c5d245ac1b3a5d1cae0049243fcfeb92a4d56cffcc8405123820b75744",
+    "target_digest": "4610afbaa0820d1895acc805d699e8267090b76f63ac76322824a3596cbb4856"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229682, FORMULA, first entry (“Empirical: a(n) = 45*a(n-1) ... for n > 13”). The sequence name and OFFSET specify the count and its starting index.",
+    "path": "README.md",
+    "prior_credit": "Hardin’s OEIS entry records the recurrence as empirical. TrureTuring registered the universal recurrence in issue #31593 and proved it for the literal count in HardinA229682Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "c5c11509a8ff69ab57c4073ef50c191da30de085",
+    "sha256": "2f9381c5d245ac1b3a5d1cae0049243fcfeb92a4d56cffcc8405123820b75744"
+  },
+  "source_digest": "2f9381c5d245ac1b3a5d1cae0049243fcfeb92a4d56cffcc8405123820b75744",
+  "sources": {
+    "README.md": {
+      "sha256": "2f9381c5d245ac1b3a5d1cae0049243fcfeb92a4d56cffcc8405123820b75744"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The eight diagonal and antidiagonal bonds between two successive rows. -/\ndef hardinA229682Bonds : Finset (Fin 5 × Fin 5) :=\n  {(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3)}\n\n/-- Count monochromatic bonds from the current row through its successors. -/\ndef hardinA229682Tail : (Fin 5 → Fin 3) → List (Fin 5 → Fin 3) → ℕ\n  | _, [] => 0\n  | r, s :: rs =>\n      (hardinA229682Bonds.filter fun e => r e.1 = s e.2).card + hardinA229682Tail s rs\n\ndef hardinA229682Defects : List (Fin 5 → Fin 3) → ℕ\n  | [] => 0\n  | r :: rs => hardinA229682Tail r rs\n\n/-- Each smaller colour has appeared at an earlier cell. -/\ndef hardinA229682Canonical {C : Type*} [LT C] {k : ℕ} (f : C → Fin k) : Prop :=\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b\n\n/-- The literal count, using the row-major order induced by finProdFinEquiv. -/\ndef hardinA229682Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun f : Fin n × Fin 5 → Fin 3 =>\n    @hardinA229682Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f) :=\n    fun _ => by unfold hardinA229682Canonical; infer_instance\n  (Finset.univ.filter fun f : Fin n × Fin 5 → Fin 3 =>\n    hardinA229682Defects (List.ofFn fun i j => f (i, j)) = 2 ∧\n    (@hardinA229682Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card\n\n/-- The empirical recurrence in OEIS A229682 at each index n + 14. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA229682Count (n + 14) : ℤ) =\n      45 * hardinA229682Count (n + 13) - 675 * hardinA229682Count (n + 12) +\n      2565 * hardinA229682Count (n + 11) + 25272 * hardinA229682Count (n + 10) -\n      211410 * hardinA229682Count (n + 9) + 3805380 * hardinA229682Count (n + 7) -\n      8188128 * hardinA229682Count (n + 6) - 14959080 * hardinA229682Count (n + 5) +\n      70858800 * hardinA229682Count (n + 4) - 85030560 * hardinA229682Count (n + 3) +\n      34012224 * hardinA229682Count (n + 2)\n",
+    "state": "preparing",
+    "target_digest": "4610afbaa0820d1895acc805d699e8267090b76f63ac76322824a3596cbb4856"
+  },
+  "target_id": "proposition"
+}
