@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123712-E23B-hardin-a229682-two-defect-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$ in which exactly two diagonal or antidiagonal bonds are monochromatic. Read the cells left to right, row by row from top to bottom, and require the list of colours at their first occurrences to be an initial segment of $0,1,2$.\n\nOEIS entry A229682 records the following recurrence empirically. Does it hold for every integer $n\\ge 14$?\n\n$$\n\\begin{aligned}\na(n)={}&45a(n-1)-675a(n-2)+2565a(n-3)+25272a(n-4)\\\\\n&-211410a(n-5)+3805380a(n-7)-8188128a(n-8)\\\\\n&-14959080a(n-9)+70858800a(n-10)-85030560a(n-11)\\\\\n&+34012224a(n-12).\n\\end{aligned}\n$$",
+          "title": "Hardin’s A229682 recurrence for two-defect three-colour strips",
+          "value": "The recurrence would determine all higher counts from the initial values for a width-five strip with exactly two monochromatic bonds."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $n\\times 5$ 数组数。数组取值于 $\\{0,1,2\\}$，沿对角线或反对角线方向的相邻格点连边，恰有两条边的两端同色。按从上到下、每行从左到右的顺序读格点，将各颜色按首次出现的先后排序，所得列表必须是 $0,1,2$ 的一个初始段。\n\nOEIS A229682 将下式列为经验递推。它是否对每个整数 $n\\ge 14$ 成立？\n\n$$\n\\begin{aligned}\na(n)={}&45a(n-1)-675a(n-2)+2565a(n-3)+25272a(n-4)\\\\\n&-211410a(n-5)+3805380a(n-7)-8188128a(n-8)\\\\\n&-14959080a(n-9)+70858800a(n-10)-85030560a(n-11)\\\\\n&+34012224a(n-12).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 A229682 猜想：恰有两处缺陷的三色条带递推式",
+          "value": "若递推成立，只需给出初值，就能依次求得所有更长的五列条带中恰有两条同色边的规范染色数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229682, FORMULA, first entry (“Empirical: a(n) = 45*a(n-1) ... for n > 13”). The sequence name and OFFSET specify the count and its starting index.",
+        "path": "README.md",
+        "prior_credit": "Hardin’s OEIS entry records the recurrence as empirical. TrureTuring registered the universal recurrence in issue #31593 and proved it for the literal count in HardinA229682Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "c5c11509a8ff69ab57c4073ef50c191da30de085",
+        "sha256": "2f9381c5d245ac1b3a5d1cae0049243fcfeb92a4d56cffcc8405123820b75744"
+      },
+      "state": "preparing",
+      "target_digest": "4610afbaa0820d1895acc805d699e8267090b76f63ac76322824a3596cbb4856"
+    }
+  }
 }
