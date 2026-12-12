@@ -26,12 +26,21 @@ private theorem hardinA229682Defects_eq (rs : List (Fin 5 → Fin 3)) :
         HardinA203980StripData.horizontal, Finset.filter_empty, Finset.card_empty,
         Nat.zero_add, hardinA229682Tail_eq]
 
+private theorem hardinA229682Canonical_iff {C : Type*} [LT C] {k : ℕ}
+    (f : C → Fin k) : hardinA229682Canonical f ↔ Canonical f := by
+  unfold hardinA229682Canonical Canonical
+  first
+  | rfl
+  | simp only [forall_comm, and_comm, eq_comm] <;> rfl
+  | constructor <;> intro canonical <;> (repeat' intro) <;> grind
+
 private theorem hardinA229682Count_eq (n : ℕ) :
     hardinA229682Count n = HardinA229682Strip.a n := by
   unfold hardinA229682Count HardinA229682Strip.a
   apply congrArg Finset.card
-  ext f
-  simp only [Finset.mem_filter, hardinA229682Defects_eq, hardinA229682Canonical, Canonical]
+  refine Finset.ext fun f => ?_
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+    hardinA229682Defects_eq, hardinA229682Canonical_iff]
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
